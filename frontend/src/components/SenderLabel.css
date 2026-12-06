@@ -1,0 +1,105 @@
+.sender-label {
+  margin: 0;
+  background: var(--surface);
+  border: 2px solid var(--text);
+  border-radius: 4px;
+  color: var(--text);
+}
+
+.sender-label-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--text);
+}
+
+.sender-label-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.sender-label-code {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.sender-label-body {
+  margin: 0;
+  padding: 4px 16px;
+}
+
+.sender-label-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.sender-label-row:last-child {
+  border-bottom: 0;
+}
+
+.sender-label-row dt {
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.sender-label-row dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sender-label-name {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.sender-label-phone {
+  font-family: var(--mono);
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.sender-label .is-empty {
+  color: var(--faint);
+}
+
+.sender-label-to {
+  color: var(--muted);
+}
+
+.sender-label-foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-top: 2px solid var(--text);
+}
+
+.sender-label-barcode {
+  flex: 1;
+  height: 48px;
+  min-width: 0;
+}
+
+.sender-label-cod {
+  flex: none;
+  font-size: var(--fs-small);
+  line-height: 16px;
+  color: var(--muted);
+  text-align: right;
+}
+
+.sender-label-name.is-empty {
+  font-weight: 500;
+}

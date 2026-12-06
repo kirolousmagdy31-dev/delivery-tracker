@@ -1,0 +1,302 @@
+.orders-head .btn-secondary {
+  flex: none;
+}
+
+.courier-section {
+  margin-top: 32px;
+}
+
+.courier-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: var(--fs-section);
+  line-height: 24px;
+  font-weight: 700;
+}
+
+.courier-empty {
+  padding: 14px 16px;
+  border: 1px dashed var(--control);
+  border-radius: var(--radius-card);
+  color: var(--muted);
+}
+
+.assignment {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 16px 20px 20px;
+}
+
+.assignment + .assignment {
+  margin-top: 12px;
+}
+
+.assignment.is-awaiting {
+  border-left: 3px solid var(--accent);
+}
+
+.assignment.is-skeleton {
+  display: flex;
+  flex-direction: column;
+}
+
+.assignment-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.assignment-head h3 {
+  font-size: 15px;
+}
+
+.assignment-ago {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.assignment-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px 200px;
+  gap: 24px;
+  padding-top: 16px;
+}
+
+.assignment-body dl {
+  margin: 0;
+}
+
+.assignment-body dt {
+  color: var(--muted);
+  font-size: var(--fs-small);
+  line-height: 16px;
+  margin-bottom: 2px;
+}
+
+.assignment-body dd {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  min-width: 0;
+}
+
+.assignment-route,
+.assignment-facts,
+.assignment-cash {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.assignment-strong {
+  font-weight: 500;
+}
+
+.assignment-sub {
+  color: var(--muted);
+}
+
+.assignment-cash dd {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.assignment-cash .assignment-sub {
+  font-weight: 400;
+  font-size: var(--fs-body);
+}
+
+.assignment-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.assignment-actions .btn {
+  min-width: 112px;
+}
+
+.assignment-confirm {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--pill-negative-bg);
+  border-radius: var(--radius-control);
+}
+
+.assignment-confirm:focus-visible {
+  outline: 2px solid var(--negative);
+  outline-offset: 2px;
+}
+
+.assignment-confirm p {
+  color: var(--pill-negative-ink);
+  font-weight: 500;
+}
+
+.assignment-confirm.is-deliver {
+  background: var(--raised);
+}
+
+.assignment-confirm.is-deliver p {
+  color: var(--text);
+}
+
+.assignment-confirm.is-deliver:focus-visible {
+  outline-color: var(--accent);
+}
+
+.assignment-track {
+  padding: 16px 0 4px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.assignment-track .status-stop {
+  padding-top: 22px;
+}
+
+.assignment-track .status-stop-label {
+  font-size: 13px;
+}
+
+.assignment-track .status-stop-time {
+  font-size: var(--fs-small);
+}
+
+.assignment-confirm .assignment-actions {
+  margin-top: 0;
+}
+
+.courier-done {
+  list-style: none;
+  margin: 0;
+  padding: 0 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.courier-done li {
+  display: grid;
+  grid-template-columns: 132px 1fr auto 104px;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  border-top: 1px solid var(--rule);
+}
+
+.courier-done li:first-child {
+  border-top: 0;
+}
+
+.courier-done li .status-pill {
+  justify-self: end;
+}
+
+.courier-done-who {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.courier-done-when {
+  color: var(--muted);
+}
+
+.courier-section + .courier-section .courier-empty,
+.courier-done + .courier-empty {
+  margin-top: 0;
+}
+
+.courier-done + .courier-empty {
+  margin-top: 8px;
+  border: 0;
+  padding: 0;
+}
+
+@media (max-width: 960px) {
+  .assignment-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .assignment-route {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .orders-head .btn-secondary {
+    width: 100%;
+    height: 44px;
+  }
+
+  .assignment {
+    padding: 14px 16px 16px;
+  }
+
+  .assignment-head {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .assignment-ago {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .assignment-body {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .assignment-track .status-stop {
+    padding-top: 0;
+    padding-bottom: 12px;
+  }
+
+  .assignment-track .status-stop:last-child {
+    padding-bottom: 0;
+  }
+
+  .assignment-track {
+    padding-bottom: 14px;
+  }
+
+  .assignment-actions .btn {
+    flex: 1;
+    height: 44px;
+  }
+
+  .assignment-confirm {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .courier-done li {
+    grid-template-columns: 1fr auto;
+    row-gap: 2px;
+    padding: 10px 0;
+  }
+
+  .courier-done-who {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
+  .courier-done-when {
+    order: 4;
+  }
+}

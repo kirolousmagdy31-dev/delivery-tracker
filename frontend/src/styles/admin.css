@@ -1,0 +1,202 @@
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 0 12px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.admin-table th:first-child,
+.admin-table td:first-child {
+  padding-left: 16px;
+}
+
+.admin-table thead th {
+  height: 40px;
+  color: var(--muted);
+  font-size: var(--fs-small);
+  font-weight: 400;
+}
+
+.admin-table thead th:nth-child(1) { width: 116px; }
+.admin-table thead th:nth-child(4) { width: 140px; }
+.admin-table thead th:nth-child(5) { width: 168px; }
+.admin-table thead th:nth-child(6) { width: 80px; }
+.admin-table thead th:nth-child(7) { width: 96px; }
+.admin-table thead th:nth-child(8) { width: 52px; }
+
+.admin-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-row td {
+  height: 60px;
+  border-top: 1px solid var(--rule);
+}
+
+.admin-row td > span:not(.cell-label):not(.dash):not(.status-select-wrap) {
+  display: block;
+}
+
+.admin-unassigned {
+  color: var(--negative);
+  font-weight: 500;
+}
+
+.status-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-select {
+  appearance: none;
+  height: 28px;
+  padding: 0 26px 0 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%233d3d3d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+}
+
+.status-select:hover:not(:disabled) {
+  border-color: var(--control);
+}
+
+.status-select:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.status-select.status-muted {
+  border-color: var(--border);
+}
+
+.status-select-state {
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  color: var(--positive);
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-control);
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    color 150ms var(--ease),
+    background-color 150ms var(--ease);
+}
+
+.icon-button:hover:not(:disabled) {
+  color: var(--negative);
+  background: var(--pill-negative-bg);
+}
+
+.icon-button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+@media (max-width: 960px) {
+  .admin-table thead th:nth-child(2),
+  .admin-table td.a-seller {
+    display: none;
+  }
+
+  .admin-table thead th:nth-child(1) { width: 108px; }
+  .admin-table thead th:nth-child(4) { width: 120px; }
+  .admin-table thead th:nth-child(5) { width: 152px; }
+  .admin-table thead th:nth-child(6) { width: 72px; }
+  .admin-table thead th:nth-child(7) { width: 88px; }
+  .admin-table thead th:nth-child(8) { width: 44px; }
+}
+
+@media (max-width: 640px) {
+  .admin-table,
+  .admin-table tbody {
+    display: block;
+  }
+
+  .admin-table thead {
+    display: none;
+  }
+
+  .admin-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 12px;
+    padding: 14px 12px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .admin-row td {
+    display: block;
+    height: auto;
+    padding: 0 !important;
+    border: 0;
+  }
+
+  .admin-table td.a-seller {
+    display: block;
+  }
+
+  .a-order { order: 1; }
+  .a-actions { order: 2; justify-self: end; }
+  .a-status { order: 3; grid-column: 1 / -1; }
+  .a-seller { order: 4; grid-column: 1 / -1; }
+  .a-customer { order: 5; grid-column: 1 / -1; }
+  .a-courier { order: 6; grid-column: 1 / -1; }
+  .a-fee { order: 7; text-align: left !important; }
+  .a-collect { order: 8; text-align: right !important; }
+
+  .a-seller,
+  .a-customer,
+  .a-courier {
+    display: grid !important;
+    grid-template-columns: 72px 1fr;
+    column-gap: 8px;
+  }
+
+  .a-seller .cell-label,
+  .a-customer .cell-label,
+  .a-courier .cell-label {
+    grid-row: span 2;
+  }
+
+  .admin-row .cell-label {
+    display: inline;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .status-select {
+    height: 36px;
+  }
+
+  .icon-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .admin-row.is-loading {
+    grid-template-columns: 1fr;
+  }
+}
