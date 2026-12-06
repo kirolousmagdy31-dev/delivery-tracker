@@ -1,0 +1,75 @@
+services:
+  db:
+    build: ./database
+    image: docker.io/kirolousmagdy/tracking-db:1.0
+    container_name: db
+    environment:
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/db_root_password
+    secrets:
+      - db_root_password
+    volumes:
+      - db-data:/var/lib/mysql
+    networks:
+      - db-net
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -p$$(cat /run/secrets/db_root_password) --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    image: docker.io/kirolousmagdy/tracking-backend:1.0
+    container_name: backend
+    environment:
+      DB_HOST: db:3306
+      DB_USER: root
+      DB_NAME: package_tracking
+      DB_PASSWORD_FILE: /run/secrets/db_root_password
+      JWT_SECRET_FILE: /run/secrets/jwt_secret
+      PORT: "8080"
+    secrets:
+      - db_root_password
+      - jwt_secret
+    ports:
+      - "8080:8080"
+    networks:
+      - db-net
+      - app-net
+    depends_on:
+      db:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: /api
+    image: docker.io/kirolousmagdy/tracking-frontend:1.0
+    container_name: frontend
+    ports:
+      - "3000:8080"
+    networks:
+      - app-net
+    depends_on:
+      - backend
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+secrets:
+  db_root_password:
+    external: true
+  jwt_secret:
+    external: true
+
+volumes:
+  db-data:
+
+networks:
+  db-net:
+  app-net:

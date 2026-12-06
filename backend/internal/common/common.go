@@ -12,32 +12,47 @@ import (
 	"strings"
 	"time"
 
+	"github.com/go-sql-driver/mysql"
 	_ "github.com/go-sql-driver/mysql"
 	"github.com/golang-jwt/jwt/v5"
 )
 
 func Env(key, def string) string {
+	if f := os.Getenv(key + "_FILE"); f != "" {
+		b, err := os.ReadFile(f)
+		if err == nil {
+			return strings.TrimSpace(string(b))
+		}
+		log.Printf("cannot read %s_FILE (%s): %v", key, f, err)
+	}
 	if v := os.Getenv(key); v != "" {
 		return v
 	}
 	return def
 }
-
 func OpenDB() *sql.DB {
-	dsn := Env("DB_DSN", "root:root@tcp(localhost:3306)/package_tracking?parseTime=true&charset=utf8mb4")
-	db, err := sql.Open("mysql", dsn)
+	cfg := mysql.NewConfig()
+	cfg.User = Env("DB_USER", "root")
+	cfg.Passwd = Env("DB_PASSWORD", "root")
+	cfg.Net = "tcp"
+	cfg.Addr = Env("DB_HOST", "localhost:3306")
+	cfg.DBName = Env("DB_NAME", "package_tracking")
+	cfg.ParseTime = true
+	connector, err := mysql.NewConnector(cfg)
 	if err != nil {
 		log.Fatal(err)
 	}
+	db := sql.OpenDB(connector)
+	var perr error
 	for i := 0; i < 30; i++ {
-		if err = db.Ping(); err == nil {
+		if perr = db.Ping(); perr == nil {
 			db.SetMaxOpenConns(20)
 			return db
 		}
-		log.Println("waiting for database:", err)
+		log.Println("waiting for database:", perr)
 		time.Sleep(2 * time.Second)
 	}
-	log.Fatal("database unreachable: ", err)
+	log.Fatal("database unreachable: ", perr)
 	return nil
 }
 
